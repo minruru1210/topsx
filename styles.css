@@ -1,0 +1,195 @@
+
+:root{
+  --bg:#f5f3ef;
+  --card:#fff;
+  --text:#151515;
+  --muted:#706d67;
+  --line:#dedad2;
+  --black:#0f0f0f;
+  --red:#c91e2a;
+  --soft:#ece8e0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.hero{
+  min-height:72vh;
+  display:flex;
+  align-items:flex-end;
+  padding:80px 0 58px;
+  background:
+    radial-gradient(circle at 75% 20%, rgba(201,30,42,.28), transparent 30%),
+    linear-gradient(135deg,#080808,#171717 55%,#0d0d0d);
+  color:white;
+}
+.kicker{
+  margin:0 0 10px;
+  color:#ff4d58;
+  letter-spacing:.18em;
+  font-size:.76rem;
+  font-weight:800;
+}
+.kicker.dark{color:var(--red)}
+h1{
+  margin:0;
+  font-size:clamp(4rem,13vw,9rem);
+  line-height:.86;
+  letter-spacing:-.065em;
+}
+.lead{
+  max-width:650px;
+  color:#c7c7c7;
+  line-height:1.8;
+  font-size:1.05rem;
+  margin:28px 0 30px;
+}
+.jump{
+  display:inline-flex;
+  text-decoration:none;
+  color:white;
+  border:1px solid #4d4d4d;
+  padding:12px 16px;
+  border-radius:999px;
+}
+main{padding:34px 0 90px}
+.notice{
+  background:white;
+  border-left:4px solid var(--red);
+  padding:18px 20px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  line-height:1.75;
+  margin-bottom:62px;
+}
+.notice span{color:var(--muted)}
+.section{margin-bottom:78px}
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:16px;
+  margin-bottom:22px;
+}
+.section-head h2{
+  margin:0;
+  font-size:clamp(2rem,5vw,3.4rem);
+  letter-spacing:-.04em;
+}
+.section-note{color:var(--muted);font-size:.9rem}
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.guide-card,.tour-card,.city-card{
+  text-decoration:none;
+  color:inherit;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  transition:.2s ease;
+}
+.guide-card{
+  min-height:220px;
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.guide-card:hover,.tour-card:hover,.city-card.active:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 36px rgba(0,0,0,.08);
+  border-color:#aaa;
+}
+.guide-card h3,.tour-card h3,.city-card h3{
+  margin:20px 0 8px;
+  font-size:1.35rem;
+}
+.guide-card p,.tour-card p,.city-card p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.7;
+}
+.card-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:26px;
+  color:var(--muted);
+}
+.arrow{font-size:1.35rem;color:var(--red)}
+.status{
+  display:inline-flex;
+  width:max-content;
+  padding:6px 10px;
+  border-radius:999px;
+  font-size:.76rem;
+  font-weight:800;
+}
+.status.available{background:#edf7ef;color:#286338}
+.status.paused{background:#fff0f0;color:#a5242d}
+.status.soon{background:#efede8;color:#77736c}
+.tour-card{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:28px;
+  margin-bottom:16px;
+  background:#161616;
+  color:white;
+  border-color:#161616;
+}
+.tour-card p{color:#aaa}
+.city-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.city-card{
+  padding:22px;
+  min-height:170px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.city-card.disabled{
+  cursor:default;
+  background:#ebe8e2;
+  color:#888;
+}
+.city-card .flag{font-size:1.7rem}
+.future{
+  padding-top:8px;
+}
+.future-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.future-grid article{
+  background:var(--soft);
+  border-radius:18px;
+  padding:24px;
+}
+.future-grid span{font-size:1.8rem}
+.future-grid h3{margin:18px 0 8px}
+.future-grid p{margin:0;color:var(--muted);line-height:1.7}
+footer{
+  background:#111;
+  color:#aaa;
+  padding:28px 0;
+  font-size:.85rem;
+}
+@media(max-width:760px){
+  .hero{min-height:62vh}
+  .card-grid,.city-grid,.future-grid{grid-template-columns:1fr}
+  .guide-card{min-height:180px}
+  .section{margin-bottom:58px}
+}
